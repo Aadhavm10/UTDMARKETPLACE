@@ -8,7 +8,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     MicrosoftEntraID({
       clientId: process.env.MICROSOFT_CLIENT_ID!,
       clientSecret: process.env.MICROSOFT_CLIENT_SECRET!,
-      issuer: `https://login.microsoftonline.com/${process.env.MICROSOFT_TENANT_ID}/v2.0`,
+      issuer: `https://login.microsoftonline.com/common/v2.0`,
       authorization: {
         params: {
           scope: "openid profile email User.Read",
@@ -21,7 +21,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
   callbacks: {
     async signIn({ user, profile }) {
-      const email = user.email || profile?.email;
+      const email = user.email || (profile?.email as string | undefined);
       if (!email || typeof email !== "string") return false;
 
       if (!email.endsWith("@utdallas.edu")) {
@@ -45,7 +45,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const avatarUrl = user.image || null;
 
         const { error } = await supabase.from("users").insert({
-          id: user.id,
           email,
           display_name: displayName as string,
           avatar_url: avatarUrl,

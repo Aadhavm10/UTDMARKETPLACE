@@ -14,8 +14,8 @@
 /coverage
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
 /build
@@ -30,14 +30,15 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-# Keep .env.example committed
-!.env.example
+# env files — secrets only
+# .env, .env.development, .env.production are SAFE to commit (public values only)
+# .env.local contains secrets and must NEVER be committed
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+# Keep example files committed
+!**/.env.local.example
 
 # vercel
 .vercel

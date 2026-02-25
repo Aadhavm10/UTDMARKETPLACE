@@ -26,9 +26,9 @@ CREATE TYPE report_target_type AS ENUM ('listing', 'user');
 -- Tables
 -- ============================================================
 
--- Users (extends Supabase auth.users)
+-- Users
 CREATE TABLE users (
-  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   email TEXT UNIQUE NOT NULL,
   display_name TEXT NOT NULL,
   avatar_url TEXT,
